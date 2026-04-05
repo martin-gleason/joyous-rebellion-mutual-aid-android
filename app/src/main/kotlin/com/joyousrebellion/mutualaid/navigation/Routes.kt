@@ -17,6 +17,25 @@ sealed class Routes(val route: String) {
     data class TransferForm(val fromSiteId: UUID) : Routes("transfer_form/${fromSiteId}")
     data class SiteForm(val siteId: UUID? = null) : Routes("site_form/${siteId ?: "new"}")
 
+    // M-MA-2: Drives & Scheduling
+    data object RideBoard : Routes("ride_board")
+    data object RideRequestForm : Routes("ride_request_form")
+    data object DriverDashboard : Routes("driver_dashboard")
+    data object DriverVetting : Routes("driver_vetting")
+    data object MileageReport : Routes("mileage_report")
+
+    // M-MA-3: Compliance & Reporting
+    data object EntityNavigator : Routes("entity_navigator")
+    data object ResourcePoolDashboard : Routes("resource_pool_dashboard")
+    data object ComminglingFlags : Routes("commingling_flags")
+    data object ComplianceReport : Routes("compliance_report")
+    data object GrantReport : Routes("grant_report")
+    data object IssueCampaignReport : Routes("issue_campaign_report")
+
+    // M-MA-4: Campaign Connection
+    data object DataSharingConfig : Routes("data_sharing_config")
+    data object DemandSignalPreview : Routes("demand_signal_preview")
+
     companion object {
         const val SITE_INVENTORY_PATTERN = "site_inventory/{siteId}"
         const val TRANSFER_FORM_PATTERN = "transfer_form/{fromSiteId}"

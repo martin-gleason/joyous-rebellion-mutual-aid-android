@@ -13,11 +13,24 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.joyousrebellion.mutualaid.core.shared.designsystem.ChicagoFlagPalette
+import com.joyousrebellion.mutualaid.features.compliance.ComminglingFlagsScreen
+import com.joyousrebellion.mutualaid.features.compliance.ComplianceReportScreen
+import com.joyousrebellion.mutualaid.features.compliance.EntityNavigatorScreen
+import com.joyousrebellion.mutualaid.features.compliance.ResourcePoolDashboardScreen
+import com.joyousrebellion.mutualaid.features.drives.DriverDashboardScreen
+import com.joyousrebellion.mutualaid.features.drives.DriverVettingScreen
+import com.joyousrebellion.mutualaid.features.drives.MileageReportScreen
+import com.joyousrebellion.mutualaid.features.drives.RideBoardScreen
+import com.joyousrebellion.mutualaid.features.drives.RideRequestFormScreen
 import com.joyousrebellion.mutualaid.features.inventory.DistributionFormScreen
 import com.joyousrebellion.mutualaid.features.inventory.IntakeFormScreen
 import com.joyousrebellion.mutualaid.features.inventory.InventoryDashboardScreen
 import com.joyousrebellion.mutualaid.features.inventory.SiteInventoryScreen
 import com.joyousrebellion.mutualaid.features.inventory.TransferFormScreen
+import com.joyousrebellion.mutualaid.features.reports.GrantReportScreen
+import com.joyousrebellion.mutualaid.features.reports.IssueCampaignReportScreen
+import com.joyousrebellion.mutualaid.features.settings.DataSharingConfigScreen
+import com.joyousrebellion.mutualaid.features.settings.DemandSignalPreviewScreen
 import com.joyousrebellion.mutualaid.features.settings.MASettingsScreen
 import com.joyousrebellion.mutualaid.features.sites.SiteFormScreen
 import com.joyousrebellion.mutualaid.features.sites.SiteListScreen
@@ -36,6 +49,9 @@ fun AppNavigation() {
             startDestination = Routes.Dashboard.route,
             modifier = Modifier.padding(innerPadding),
         ) {
+            // ---------------------------------------------------------------
+            // Inventory (M-MA-1)
+            // ---------------------------------------------------------------
             composable(Routes.Dashboard.route) {
                 InventoryDashboardScreen(
                     onNavigateToIntake = { navController.navigate(Routes.IntakeForm.route) },
@@ -100,7 +116,79 @@ fun AppNavigation() {
             }
 
             composable(Routes.Settings.route) {
-                MASettingsScreen()
+                MASettingsScreen(
+                    onNavigateToDataSharing = { navController.navigate(Routes.DataSharingConfig.route) },
+                    onNavigateToSignalPreview = { navController.navigate(Routes.DemandSignalPreview.route) },
+                    onNavigateToCompliance = { navController.navigate(Routes.EntityNavigator.route) },
+                    onNavigateToReports = { navController.navigate(Routes.GrantReport.route) },
+                )
+            }
+
+            // ---------------------------------------------------------------
+            // Drives (M-MA-2)
+            // ---------------------------------------------------------------
+            composable(Routes.RideBoard.route) {
+                RideBoardScreen(
+                    onNavigateToRequestForm = { navController.navigate(Routes.RideRequestForm.route) },
+                    onNavigateToDriverDashboard = { navController.navigate(Routes.DriverDashboard.route) },
+                )
+            }
+
+            composable(Routes.RideRequestForm.route) {
+                RideRequestFormScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.DriverDashboard.route) {
+                DriverDashboardScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.DriverVetting.route) {
+                DriverVettingScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.MileageReport.route) {
+                MileageReportScreen(onBack = { navController.popBackStack() })
+            }
+
+            // ---------------------------------------------------------------
+            // Compliance (M-MA-3)
+            // ---------------------------------------------------------------
+            composable(Routes.EntityNavigator.route) {
+                EntityNavigatorScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.ResourcePoolDashboard.route) {
+                ResourcePoolDashboardScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.ComminglingFlags.route) {
+                ComminglingFlagsScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.ComplianceReport.route) {
+                ComplianceReportScreen(onBack = { navController.popBackStack() })
+            }
+
+            // ---------------------------------------------------------------
+            // Reports (M-MA-3)
+            // ---------------------------------------------------------------
+            composable(Routes.GrantReport.route) {
+                GrantReportScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.IssueCampaignReport.route) {
+                IssueCampaignReportScreen(onBack = { navController.popBackStack() })
+            }
+
+            // ---------------------------------------------------------------
+            // Campaign Connection (M-MA-4)
+            // ---------------------------------------------------------------
+            composable(Routes.DataSharingConfig.route) {
+                DataSharingConfigScreen(onBack = { navController.popBackStack() })
+            }
+
+            composable(Routes.DemandSignalPreview.route) {
+                DemandSignalPreviewScreen(onBack = { navController.popBackStack() })
             }
         }
     }

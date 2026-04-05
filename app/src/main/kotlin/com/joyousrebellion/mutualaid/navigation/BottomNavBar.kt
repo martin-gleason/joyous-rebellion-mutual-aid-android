@@ -4,9 +4,10 @@
 package com.joyousrebellion.mutualaid.navigation
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Business
+import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Inventory2
-import androidx.compose.material.icons.filled.Business
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -28,6 +29,7 @@ data class BottomNavItem(
 val bottomNavItems = listOf(
     BottomNavItem("Dashboard", Icons.Filled.Home, Routes.Dashboard.route),
     BottomNavItem("Inventory", Icons.Filled.Inventory2, Routes.Inventory.route),
+    BottomNavItem("Drives", Icons.Filled.DirectionsCar, Routes.RideBoard.route),
     BottomNavItem("Sites", Icons.Filled.Business, Routes.Sites.route),
     BottomNavItem("Settings", Icons.Filled.Settings, Routes.Settings.route),
 )

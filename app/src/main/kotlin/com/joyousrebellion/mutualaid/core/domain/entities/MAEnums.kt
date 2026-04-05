@@ -12,3 +12,15 @@ enum class TransactionType { intake, distribution, transferOut, transferIn }
 enum class ResourcePool { mutualAid, campaign }
 
 enum class MARoleType { maVolunteer, maDriver, maAdmin, communityMember }
+
+// M-MA-2: Drives & Scheduling
+enum class RideStatus { open, claimed, inProgress, completed, cancelled }
+
+enum class ReimbursementStatus { pending, submitted, approved, paid }
+
+enum class SafetyStatus { cleared, flagged, suspended }
+
+enum class DestinationType { mutualAidSite, medicalAppointment, governmentOffice, groceryStore, shelter, other }
+
+// M-MA-3: Compliance & Reporting
+enum class EntityType { c3, c4, pac, mutualAid }
